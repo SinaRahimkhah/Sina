@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sina.com | سایت شخصی سینا</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Tahoma, Arial, sans-serif;
+      background: #f5f7fa;
+      color: #14243d;
+    }
+
+    header {
+      background: #14243d;
+      color: white;
+      padding: 20px 8%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .logo {
+      font-size: 25px;
+      font-weight: bold;
+    }
+
+    .logo span {
+      color: #ff8a32;
+    }
+
+    nav {
+      display: flex;
+      gap: 25px;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-size: 14px;
+      transition: 0.3s;
+    }
+
+    nav a:hover {
+      color: #ff8a32;
+    }
+
+    .hero {
+      min-height: 570px;
+      padding: 70px 8%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 40px;
+      background: #14243d;
+      color: white;
+    }
+
+    .hero-text {
+      max-width: 550px;
+    }
+
+    .hero-text small {
+      color: #ff8a32;
+      font-size: 17px;
+    }
+
+    .hero h1 {
+      font-size: 52px;
+      margin: 20px 0;
+    }
+
+    .hero h1 span {
+      color: #ff8a32;
+    }
+
+    .hero p {
+      color: #cbd5e1;
+      line-height: 2.2;
+      font-size: 16px;
+    }
+
+    .btn {
+      display: inline-block;
+      margin-top: 28px;
+      padding: 14px 28px;
+      background: #ff8a32;
+      color: #14243d;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      background: white;
+      transform: translateY(-3px);
+    }
+
+    .profile {
+      width: 300px;
+      height: 350px;
+      border: 5px solid #ff8a32;
+      border-radius: 25px;
+      object-fit: cover;
+      background: #263a57;
+    }
+
+    /* موج دریا */
+
+    .wave {
+      width: 100%;
+      height: 100px;
+      background: #f5f7fa;
+      margin-top: -1px;
+      overflow: hidden;
+    }
+
+    .wave svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    section {
+      padding: 80px 8%;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 32px;
+      margin-bottom: 35px;
+    }
+
+    .section-title span {
+      color: #ff8a32;
+    }
+
+    .about {
+      text-align: center;
+      max-width: 800px;
+      margin: auto;
+      line-height: 2.4;
+      color: #526176;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 22px;
+    }
+
+    .card {
+      background: white;
+      padding: 30px;
+      border-radius: 15px;
+      text-align: center;
+      box-shadow: 0 5px 25px #14243d12;
+      transition: 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-7px);
+    }
+
+    .card h3 {
+      color: #14243d;
+      margin-bottom: 15px;
+    }
+
+    .card p {
+      color: #68778c;
+      line-height: 2;
+    }
+
+    .contact {
+      background: #14243d;
+      color: white;
+      text-align: center;
+    }
+
+    .contact p {
+      color: #cbd5e1;
+      line-height: 2.2;
+    }
+
+    /* موج قبل از تماس با ما */
+
+    .wave-reverse {
+      width: 100%;
+      height: 100px;
+      background: #14243d;
+      overflow: hidden;
+      margin-bottom: -1px;
+    }
+
+    .wave-reverse svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    footer {
+      background: #0d192b;
+      color: #aab6c6;
+      text-align: center;
+      padding: 22px;
+      font-size: 13px;
+    }
+
+    @media (max-width: 700px) {
+      header {
+        flex-direction: column;
+        gap: 18px;
+      }
+
+      nav {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+      }
+
+      .hero {
+        flex-direction: column-reverse;
+        text-align: center;
+      }
+
+      .hero h1 {
+        font-size: 38px;
+      }
+
+      .profile {
+        width: 230px;
+        height: 270px;
+      }
+    }
+
+
+    /* پنجره گفت‌وگوی سایت */
+    .chat-launcher {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      z-index: 1000;
+      border: 0;
+      border-radius: 999px;
+      padding: 14px 20px;
+      background: #ff8a32;
+      color: #14243d;
+      font: bold 15px Tahoma, Arial, sans-serif;
+      cursor: pointer;
+      box-shadow: 0 6px 22px #14243d35;
+    }
+
+    .chat-panel {
+      position: fixed;
+      right: 22px;
+      bottom: 85px;
+      z-index: 1000;
+      width: min(340px, calc(100vw - 32px));
+      height: 430px;
+      display: none;
+      flex-direction: column;
+      overflow: hidden;
+      background: #fff;
+      border-radius: 16px;
+      box-shadow: 0 10px 35px #14243d35;
+      border: 1px solid #e5eaf0;
+      font-family: Tahoma, Arial, sans-serif;
+    }
+
+    .chat-panel.open { display: flex; }
+
+    .chat-header {
+      background: #14243d;
+      color: #fff;
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .chat-header small {
+      display: block;
+      color: #cbd5e1;
+      margin-top: 5px;
+      font-size: 11px;
+    }
+
+    .chat-close {
+      border: 0;
+      background: transparent;
+      color: #fff;
+      font-size: 24px;
+      cursor: pointer;
+    }
+
+    .chat-messages {
+      flex: 1;
+      padding: 14px;
+      overflow-y: auto;
+      background: #f5f7fa;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .chat-message {
+      max-width: 85%;
+      padding: 10px 12px;
+      border-radius: 12px;
+      font-size: 13px;
+      line-height: 1.9;
+      overflow-wrap: anywhere;
+    }
+
+    .chat-message.admin {
+      align-self: flex-start;
+      background: #fff;
+      color: #14243d;
+      border: 1px solid #e8edf3;
+    }
+
+    .chat-message.visitor {
+      align-self: flex-end;
+      background: #ff8a32;
+      color: #14243d;
+    }
+
+    .chat-note {
+      padding: 8px 12px;
+      color: #68778c;
+      background: #fff8f1;
+      font-size: 10px;
+      line-height: 1.8;
+      text-align: center;
+    }
+
+    .chat-form {
+      display: flex;
+      gap: 8px;
+      padding: 12px;
+      border-top: 1px solid #e8edf3;
+    }
+
+    .chat-form input {
+      min-width: 0;
+      flex: 1;
+      padding: 11px;
+      border: 1px solid #d8e0e9;
+      border-radius: 9px;
+      font: 13px Tahoma, Arial, sans-serif;
+      outline: none;
+    }
+
+    .chat-form input:focus { border-color: #ff8a32; }
+
+    .chat-form button {
+      border: 0;
+      border-radius: 9px;
+      padding: 0 14px;
+      background: #14243d;
+      color: white;
+      font: bold 12px Tahoma, Arial, sans-serif;
+      cursor: pointer;
+    }
+
+    @media (max-width: 480px) {
+      .chat-launcher { right: 14px; bottom: 14px; }
+      .chat-panel { right: 14px; bottom: 76px; }
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="logo">SINA<span>.COM</span></div>
+
+    <nav>
+      <a href="#home">صفحه اصلی</a>
+      <a href="#resume">رزومه‌ها</a>
+      <a href="#about">درباره من</a>
+      <a href="#contact">تماس با ما</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- صفحه اصلی -->
+
+    <div class="hero" id="home">
+
+      <div class="hero-text">
+        <small>به وب‌سایت شخصی من خوش آمدید</small>
+
+        <h1>سلام، من <span>سینا</span> هستم</h1>
+
+        <p>
+          به دنیای شخصی من خوش آمدید.
+          اینجا می‌توانید با من، علایق،
+          مهارت‌ها و فعالیت‌هایم بیشتر آشنا شوید.
+        </p>
+
+        <a href="#about" class="btn">
+          بیشتر درباره من
+        </a>
+      </div>
+
+      <img
+        src="profile.jpg"
+        alt="عکس سینا"
+        class="profile"
+      >
+
+    </div>
+
+    <!-- موج اول -->
+
+    <div class="wave">
+      <svg viewBox="0 0 1440 150"
+           preserveAspectRatio="none">
+        <path
+          d="M0,65 C240,150 480,0 720,65
+             C960,130 1200,20 1440,75
+             L1440,0 L0,0 Z"
+          fill="#14243d">
+        </path>
+      </svg>
+    </div>
+
+    <section class="intro-video">
+  <div class="video-container">
+
+
+    <video controls poster="video-cover.jpg">
+      <source src="intro.mp4" type="video/mp4">
+      مرورگر شما از پخش ویدیو پشتیبانی نمی‌کند.
+    </video>
+
+    <p class="video-description">
+      به سایت شخصی من خوش آمدید.
+      در این ویدیو با بخش‌های مختلف سایت SINA.COM آشنا می‌شوید.
+    </p>
+
+  </div>
+</section>
+
+    <!-- درباره من -->
+
+    <section id="about">
+
+      <h2 class="section-title">
+        درباره <span>من</span>
+      </h2>
+
+      <p class="about">
+        من سینا هستم و به یادگیری، تکنولوژی و دنیای برنامه‌نویسی علاقه دارم.
+        این وب‌سایت برای معرفی من و نمایش مسیر پیشرفت و فعالیت‌هایم ساخته شده است.
+      </p>
+
+    </section>
+
+    <!-- رزومه -->
+
+    <section id="resume">
+
+      <h2 class="section-title">
+        بخش‌های <span>رزومه</span>
+      </h2>
+
+      <div class="cards">
+
+        <div class="card">
+          <h3>تحصیلات</h3>
+          <p>
+            اطلاعات مربوط به تحصیلات من در این بخش قرار می‌گیرد.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>مهارت‌ها</h3>
+          <p>
+            مهارت‌ها و توانایی‌های من در این قسمت نمایش داده می‌شوند.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>فعالیت‌ها</h3>
+          <p>
+            پروژه‌ها و فعالیت‌های من را می‌توانید اینجا ببینید.
+          </p>
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- موج دوم، قبل از تماس -->
+
+
+
+    <!-- تماس با ما -->
+
+    <section class="contact" id="contact">
+
+      <h2 class="section-title">
+        تماس با <span>من</span>
+      </h2>
+
+      <p>
+        برای ارتباط با من می‌توانید از راه ارتباطی زیر استفاده کنید.
+      </p>
+
+      <a href="mailto:your-email@example.com" class="btn">
+        ارسال ایمیل
+      </a>
+
+    </section>
+
+  </main>
+
+
+
+  <!-- گفت‌وگوی نمایشی؛ برای پیام‌رسانی واقعی به سرور یا سرویس چت نیاز است -->
+  <section class="chat-panel" id="chatPanel" aria-label="گفت‌وگو با مدیر سایت">
+    <div class="chat-header">
+      <div>
+        <strong>گفت‌وگو با مدیر سایت</strong>
+        <small>پیام خود را بنویسید</small>
+      </div>
+      <button class="chat-close" id="chatClose" type="button" aria-label="بستن">×</button>
+    </div>
+    <div class="chat-messages" id="chatMessages" aria-live="polite">
+      <div class="chat-message admin">سلام! به سایت سینا خوش آمدید. چطور می‌توانم کمکتان کنم؟</div>
+    </div>
+    <div class="chat-note">این نسخه فقط ظاهر و عملکرد نمایشی چت را روی همین کامپیوتر نشان می‌دهد؛ پیام‌ها به مدیر ارسال نمی‌شوند.</div>
+    <form class="chat-form" id="chatForm">
+      <input id="chatInput" type="text" placeholder="پیام خود را بنویسید..." autocomplete="off" aria-label="متن پیام">
+      <button type="submit">ارسال</button>
+    </form>
+  </section>
+
+  <button class="chat-launcher" id="chatLauncher" type="button" aria-controls="chatPanel" aria-expanded="false">
+    گفت‌وگو 💬
+  </button>
+
+  <footer>
+    © 2026 Sina.com | تمامی حقوق محفوظ است
+  </footer>
+
+
+  <script>
+    const chatLauncher = document.getElementById("chatLauncher");
+    const chatPanel = document.getElementById("chatPanel");
+    const chatClose = document.getElementById("chatClose");
+    const chatForm = document.getElementById("chatForm");
+    const chatInput = document.getElementById("chatInput");
+    const chatMessages = document.getElementById("chatMessages");
+
+    function setChatOpen(isOpen) {
+      chatPanel.classList.toggle("open", isOpen);
+      chatLauncher.setAttribute("aria-expanded", String(isOpen));
+      if (isOpen) chatInput.focus();
+    }
+
+    chatLauncher.addEventListener("click", () => {
+      setChatOpen(!chatPanel.classList.contains("open"));
+    });
+
+    chatClose.addEventListener("click", () => setChatOpen(false));
+
+    chatForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const message = chatInput.value.trim();
+      if (!message) return;
+
+      const bubble = document.createElement("div");
+      bubble.className = "chat-message visitor";
+      bubble.textContent = message;
+      chatMessages.appendChild(bubble);
+      chatInput.value = "";
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+    });
+  </script>
+
+</body>
+</html>
