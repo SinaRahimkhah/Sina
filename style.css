@@ -1,0 +1,87 @@
+/* بخش معرفی ویدیو */
+.intro-video {
+  background: #f5f7fa;
+  padding: 60px 20px;
+  text-align: center;
+}
+
+/* محتوای بخش ویدیو */
+.video-container {
+  max-width: 850px;
+  margin: 0 auto;
+}
+
+/* عنوان ویدیو */
+.video-container h2 {
+  color: #14243d;
+  font-size: 30px;
+  margin-bottom: 25px;
+  font-weight: bold;
+}
+
+/* خود ویدیو */
+.video-container video {
+  display: block;
+  width: 100%;
+  max-width: 850px;
+  margin: 0 auto;
+  border-radius: 16px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+/* توضیحات زیر ویدیو */
+.video-description {
+  text-align: center;
+  color: #14243d;
+  font-size: 17px;
+  line-height: 2;
+  margin-top: 20px;
+}
+
+/* نمایش بهتر در موبایل */
+@media (max-width: 600px) {
+  .intro-video {
+    padding: 40px 15px;
+  }
+
+  .video-container h2 {
+    font-size: 24px;
+  }
+
+  .video-description {
+    font-size: 15px;
+  }
+}
+/* اصلاح جایگاه ویدیو در همه دستگاه‌ها */
+.intro-video {
+  width: 100%;
+  box-sizing: border-box;
+  display: flex;
+  justify-content: center;
+}
+
+.video-container {
+  width: 100%;
+  max-width: 850px;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-sizing: border-box;
+}
+
+.video-container h2,
+.video-description {
+  width: 100%;
+  text-align: center;
+}
+
+.video-container video {
+  display: block;
+  width: 100%;
+  max-width: 850px;
+  margin: 0 auto !important;
+  box-sizing: border-box;
+  align-self: center;
+}
